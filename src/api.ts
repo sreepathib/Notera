@@ -177,7 +177,7 @@ export async function putFile(path: string, blob: Blob) {
   }
 }
 export async function fileURL(path: string): Promise<string> {
-  if (path.startsWith('sample:')) return '/samples/' + path.split('/').pop();
+  if (path.startsWith('sample:')) return '/samples/' + path.slice(7).split('/').pop();
   if (!hosted) return '/_koottu/file/' + path;
   const { data, error } = await (await client()).storage.from('koottu-notes').download(path);
   if (error) throw new Error(error.message);
