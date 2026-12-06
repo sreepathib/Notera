@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.koottu-data/
+.env*
+!.env.example
+test-results/
+playwright-report/
