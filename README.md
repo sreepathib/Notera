@@ -1,47 +1,221 @@
-# Notera
+<div align="center">
+  <img src="public/notebook.svg" alt="Notera notebook logo" width="84" height="84" />
+  <h1>Notera</h1>
+  <p><strong>Knowledge, together.</strong></p>
+  <p>A shared notebook for students. Less searching, more learning.</p>
+  <p>
+    <a href="https://notera-six-nu.vercel.app"><img alt="Live application" src="https://img.shields.io/badge/Explore_Notera-203B57?style=for-the-badge&logo=vercel&logoColor=white" /></a>
+    <a href="https://github.com/sreepathib/Notera/issues"><img alt="Feedback and issues" src="https://img.shields.io/badge/Share_Feedback-F4F1E8?style=for-the-badge&logo=github&logoColor=203B57" /></a>
+  </p>
+  <p>
+    <img alt="React" src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" />
+    <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" />
+    <img alt="Vite" src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" />
+    <img alt="Supabase" src="https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white" />
+    <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" />
+    <img alt="Vercel" src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white" />
+  </p>
+  <p>
+    <a href="#features">Features</a> ·
+    <a href="#how-it-works">How it works</a> ·
+    <a href="#getting-started">Getting started</a> ·
+    <a href="#hosted-setup">Hosted setup</a> ·
+    <a href="#testing">Testing</a>
+  </p>
+</div>
 
-**Knowledge, together.** Notera is a private study-group platform for organizing class notes, sharing attachments, and requesting missing pages. It is built with React, TypeScript, Vite, and Supabase.
+---
 
-## Start locally
+## Why Notera?
 
-Use Node.js 22.12 or newer. From this directory, run:
+Class notes often disappear into group chats, scattered photos and endless conversations. When a student misses a class or needs to revise a chapter, finding the right page becomes a task of its own.
 
-```powershell
+**Notera turns that scattered material into a shared, organised notebook.** Students can build a private library together, contribute notes, and request exactly what is missing — without searching through hundreds of messages.
+
+Built for NIAT's **Solvers League**, Notera is a student-led project intended to grow through real student feedback.
+
+> **Try it:** [Open Notera](https://notera-six-nu.vercel.app) and select **Explore demo** for a read-only sample notebook without signing in.
+
+## Features
+
+| Feature | What it does |
+| :--- | :--- |
+| **Private study groups** | Create a notebook for your circle and invite friends with a code or link. |
+| **Structured library** | Organise materials by subject, chapter and topic. |
+| **Notes and PDFs** | Share handwritten note images and PDF documents. |
+| **Chapter overviews** | See available notes and outstanding requests in one place. |
+| **Missing-page requests** | Request an absent page or topic and let another member contribute it. |
+| **Automatic updates** | Keep the shared notebook updated across devices. |
+| **Accounts and profiles** | Sign in with Google or email/password in hosted mode; manage your profile. |
+| **Group controls** | Manage memberships and revoke invitations as a group owner. |
+| **Read-only demo** | Explore a separate sample notebook without accessing private account data. |
+
+## How it works
+
+```text
+Class 12 Science
+├── Physics
+│   └── Ray Optics
+│       ├── Refraction at spherical surfaces
+│       │   ├── Page 1
+│       │   ├── Page 2
+│       │   └── Page 3
+│       └── Lens formula derivation
+│           ├── Page 1
+│           ├── Page 2  ← requested
+│           └── Page 3
+├── Chemistry
+└── Mathematics
+```
+
+1. Create a private notebook and invite your study group.
+2. Add subjects, chapters and topics.
+3. Upload notes and give handwritten pages their proper page numbers.
+4. Request any missing page and let a friend fill the gap.
+5. Revisit the complete chapter whenever you need it.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U[Students] --> A[React + TypeScript]
+    A --> H[Vite application]
+    H --> S[Supabase Auth]
+    H --> D[PostgreSQL / RPCs]
+    H --> F[Private Storage]
+    H --> R[Realtime updates]
+```
+
+| Layer | Technology |
+| :--- | :--- |
+| Interface | React, TypeScript |
+| Build tooling | Vite |
+| Hosted authentication | Supabase Auth |
+| Database | PostgreSQL |
+| Hosted files | Supabase Storage |
+| Synchronisation | Supabase Realtime and refresh polling |
+| Local development | Node.js and PGlite |
+| Deployment | Vercel |
+| Browser testing | Playwright |
+
+## Getting started
+
+### Prerequisites
+
+- Node.js **22.12 or newer**
+- npm
+- Git
+
+```bash
+git clone https://github.com/sreepathib/Notera.git
+cd Notera
 npm install
 npm run dev
 ```
 
-Open the printed **Local** address on your computer. For two phones, connect both to the computer’s Wi-Fi and open the printed **Network** address on phone A. An invite uses the same address as the browser that creates it.
+Open the **Local** URL printed in the terminal. To test on two phones, connect both to the computer's Wi-Fi and use the printed **Network** address. Invitations use the same address as the browser that creates them.
 
-The local server supports the existing two-phone notebook workflow. Local mode uses an isolated, HTTP-only development session; it does not provide email, Google, or account-level authentication. Do not expose the local server as a production service. For real accounts and private hosted groups, configure Supabase below. **Explore demo** opens a separate read-only sample and never reads account data.
+Local mode uses an isolated, HTTP-only development session, a persistent embedded PostgreSQL database (PGlite) and private file bytes. It does not provide Google or email account authentication. Do not expose the local development server as a production service. Data lives in the ignored `.koottu-data/` directory; the app checks for changes every two seconds while visible. Keep the development server running during tests.
 
-Enter your display name and a study-group name, then create the group. Each group starts empty. Add subjects, chapters, topics, notes, and requests as before. Returning members can switch between groups from the navigation.
+Enter a display name and study-group name to start with an empty notebook. Returning members can switch between groups from the navigation. For hosted accounts and real cross-network sharing, configure Supabase below.
 
-## Two-phone demo
+### Two-device walkthrough
 
-1. On phone A, create an empty notebook and add a subject, chapter, and topic. Open the topic, choose **Add notes → Gallery**, select two photos, set their numbers to **1** and **3**, and save.
-2. Tap **Request page 2**, then **Send request**. Choose **Invite friends** and copy the link or share it through WhatsApp.
-3. Open the link on phone B and join with a second name. Open the topic, tap **Add page 2**, choose the photo, and save.
-4. Phone A’s overview updates automatically. Open the reader and refresh both phones. Each keeps its membership, and the reader shows pages **1, 2, 3**.
+1. On device A, create a notebook, subject, chapter and topic. Choose **Add notes → Gallery**, select two photos, set their page numbers to **1** and **3**, and save.
+2. Tap **Request page 2 → Send request**. Choose **Invite friends** and copy or share the link.
+3. Open that link on device B, join with a second name, open the topic and select **Add page 2**. Choose the photo and save.
+4. Check that device A's overview updates. Open the reader and refresh both devices: each should retain its membership and show pages **1, 2, 3**.
 
-Local mode uses a persistent embedded PostgreSQL database (PGlite), private file bytes, and an HTTP-only development session cookie. It runs the same group, membership, invitation, and file-access rules as hosted mode. Keep the development server running during the demo. Data lives in the ignored `.koottu-data/` directory. The local server checks for changes every two seconds while the app is visible.
+## Hosted setup
 
-## Use hosted Supabase
+Use your own Supabase project for a hosted deployment.
 
-1. Create a Supabase project. In **Authentication → Providers**, enable **Email** and require email confirmation. Configure a production SMTP provider in **Project Settings → Authentication → SMTP Settings** so verification and recovery emails reach users reliably.
-2. In **Authentication → Providers → Google**, enable Google and add the OAuth client ID and secret from Google Cloud Console. In Google Cloud, add the Supabase callback URL shown by the provider (`https://<project-ref>.supabase.co/auth/v1/callback`) as an authorized redirect URI.
-3. In **Authentication → URL Configuration**, set the Site URL to the deployed Notera origin and add the local development origin and deployed origin to the redirect URL allow list. Notera redirects OAuth and email verification/recovery flows back to the current app origin.
-4. Apply the migrations in order in the project’s SQL Editor: [initial schema](./supabase/migrations/001_koottu_notes.sql), [empty groups](./supabase/migrations/002_blank_notebooks.sql), then [accounts, groups, and invitations](./supabase/migrations/003_accounts_and_groups.sql). Existing installations that already applied the first two migrations only need the third.
-5. Copy [.env.example](./.env.example) to `.env.local`. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` from the project’s API settings. These are browser-safe values. **Never put a service-role key in a `VITE_` variable or frontend code.**
-6. Restart Vite. To deploy, run `npm run build` with those values set and publish `dist/` to an HTTPS static host. Configure the matching deployed origin in Supabase URL Configuration.
+### 1. Configure authentication
 
-Hosted accounts use Supabase Auth for Google OAuth, email/password registration, email verification, password recovery, and persistent sessions. Existing anonymous hosted sessions must be linked to Google or an email/password account before accessing group data; linking keeps their group memberships. The group content remains behind narrow authenticated RPCs; profile rows are self-readable, member payloads omit email addresses, and note/avatar files are stored in private buckets with membership-aware Storage policies. Members can join by an invite code or link. A group owner can create/revoke invites, remove members, rename, or delete the group. Invitations expire after 14 days. The account deletion action transfers owned groups to an existing member, or deletes groups with no remaining members.
+- Enable **Email** in Supabase Authentication → Providers, and require email confirmation. Configure a production SMTP provider for verification and password recovery emails.
+- Enable **Google** and enter the OAuth Client ID and Client Secret from Google Cloud Console. Register the Supabase callback as an authorised redirect URI in Google Cloud: `https://<project-ref>.supabase.co/auth/v1/callback`.
+- In Supabase Authentication → URL Configuration, set the Site URL to your deployed app origin and allow the local development and deployed origins as redirect URLs. Notera redirects OAuth, verification and recovery flows back to the current app origin.
+- Configure the OAuth audience and publishing status appropriately before allowing public registration.
 
-The existing notebook/subject/chapter/topic hierarchy and request/upload flows are retained; notebooks are the study-group content container. Existing local development data stays in `.koottu-data/` and is not imported into hosted accounts.
+### 2. Apply database migrations
 
-## Checks
+Run these SQL files in order using the Supabase SQL Editor:
+
+| Order | Migration |
+| :--- | :--- |
+| 001 | [Initial notebook schema](supabase/migrations/001_koottu_notes.sql) |
+| 002 | [Empty notebooks](supabase/migrations/002_blank_notebooks.sql) |
+| 003 | [Accounts, groups and invitations](supabase/migrations/003_accounts_and_groups.sql) |
+
+Existing installations that already applied the first two migrations only need the third. Do not reapply successful migrations unnecessarily.
+
+### 3. Configure environment variables
+
+Copy `.env.example` to `.env.local`.
+
+```bash
+# macOS / Linux
+cp .env.example .env.local
+```
 
 ```powershell
+# Windows PowerShell
+Copy-Item .env.example .env.local
+```
+
+Fill in the following values using your Supabase project settings:
+
+```dotenv
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
+```
+
+These are browser-facing configuration values. Never put a Supabase secret/service-role key, Google Client Secret or database password in a `VITE_` variable or frontend code. Restart Vite after changing the environment.
+
+### 4. Deploy
+
+```bash
+npm run build
+```
+
+Publish `dist/` to an HTTPS static host, such as Vercel. Set both environment variables at build time, and configure the matching deployed origin in Supabase URL Configuration.
+
+## Security and privacy
+
+The hosted application uses authenticated RPCs for notebook access and membership-aware policies for private note and avatar storage. Profile rows are self-readable and group member payloads omit email addresses.
+
+- Group owners can rename or delete groups, remove members, and create or revoke invitations.
+- Invitations expire after 14 days.
+- Account deletion transfers owned groups to another existing member, or deletes groups without remaining members.
+- Existing anonymous hosted sessions must be linked to a verified account before accessing group data; linking preserves memberships.
+- Demo material in `public/samples/` is bundled separately from private student uploads.
+- Local development data is not imported into hosted accounts.
+
+The implementation is not a substitute for a security audit. Verify access restrictions with separate accounts before a public rollout. Share only materials you have permission to distribute.
+
+## Project structure
+
+```text
+Notera/
+├── public/                 Logo and bundled demo materials
+├── src/
+│   ├── App.tsx             Main notebook experience
+│   ├── Auth.tsx            Account authentication
+│   ├── ProfileSettings.tsx Account and profile settings
+│   ├── Reader.tsx          Note reader
+│   ├── Upload.tsx          Note uploads
+│   ├── api.ts              Local and hosted data access
+│   ├── curriculum.ts       Curriculum suggestions
+│   ├── demo.ts             Read-only demo data
+│   └── style.css           Application styling
+├── server/                 Local development backend
+├── supabase/migrations/    Database migrations
+└── tests/                  Integration and browser tests
+```
+
+## Testing
+
+```bash
 npm run lint
 npm run check
 npm test
@@ -50,18 +224,46 @@ npm run test:e2e
 npm run build
 ```
 
-The integration tests exercise group membership, invite revocation, owner permissions, account deletion/ownership transfer, private file access, duplicate requests, atomic uploads, retries, and PDF requests. The browser tests use isolated Chromium sessions and a separate local test database.
+| Command | Purpose |
+| :--- | :--- |
+| `npm run lint` | ESLint checks |
+| `npm run check` | TypeScript validation |
+| `npm test` | PGlite integration tests |
+| `npm run test:e2e` | Isolated Chromium browser tests |
+| `npm run build` | Production bundle verification |
 
-Before a hosted release, test the following with two separate accounts:
+Integration coverage includes group memberships, invite revocation, owner permissions, account deletion and ownership transfer, private file access, duplicate requests, atomic uploads, retries and PDF requests.
 
-- Register with email/password, confirm the verification email, then sign in and reload to verify session persistence.
-- Sign in with Google, sign out, and recover/reset a password from the email link.
-- Create a group as account A, generate an invite, join as account B, and verify both can read authorized notes.
-- Verify B cannot open A’s group or attachment after being removed, and cannot use a revoked/expired invite. Confirm the same checks with direct RPC and Storage requests.
-- Confirm member listings never include email addresses and the demo remains read-only and separate from authenticated data.
+<details>
+<summary><strong>Hosted release checklist</strong></summary>
 
-`npm run lint` checks the TypeScript/React source with ESLint, `npm run check` runs TypeScript validation, `npm test` runs the PGlite integration suite, and `npm run build` verifies the production bundle.
+- [ ] Register using email/password, verify email and confirm session persistence.
+- [ ] Test Google sign-in, sign-out and password recovery.
+- [ ] Create a group with account A and join via invitation with account B.
+- [ ] Verify both members can read authorised notes.
+- [ ] Verify removed members cannot access notes or attachments or reuse revoked/expired invitations, including via direct RPC and Storage requests.
+- [ ] Confirm member listings omit emails and the demo remains isolated and read-only.
 
-Images in `public/samples/` are bundled demo material. Student uploads use private storage.
+</details>
 
-Class 12 suggestions draw on the NCERT textbooks and the CBSE subject syllabi. Topic prompts are short labels for class notes. [NCERT textbooks](https://ncert.nic.in/textbook.php) · [Class XII Chemistry](https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf) · [Class XII Mathematics](https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Maths_SecP2_2026-27.pdf)
+## What's next?
+
+- Collect feedback from students using real study groups.
+- Improve the mobile note-sharing and reading experience based on feedback.
+- Complete hosted authentication, privacy and security validation before a wider rollout.
+
+Ideas and bug reports are welcome in [GitHub Issues](https://github.com/sreepathib/Notera/issues).
+
+## Curriculum references
+
+Class 12 suggestions draw on NCERT textbooks and CBSE syllabi. Topic prompts are short labels for class notes.
+
+[NCERT textbooks](https://ncert.nic.in/textbook.php) · [CBSE Class XII Chemistry](https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf) · [CBSE Class XII Mathematics](https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Maths_SecP2_2026-27.pdf)
+
+---
+
+<div align="center">
+  <strong>Built by a student, for students.</strong>
+  <p>Developed by <a href="https://github.com/sreepathib">Sreepathi B</a> · <a href="https://sreepathi.me">Portfolio</a></p>
+  <p><a href="https://notera-six-nu.vercel.app">Notera — Knowledge, together.</a></p>
+</div>
